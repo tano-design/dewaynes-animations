@@ -62,13 +62,15 @@
     content: "";
     position: absolute;
     top: -4000px;
-    left: calc(var(--dw-pivot, 50%) - var(--dw-str, 1.6px) / 2);
-    width: var(--dw-str, 1.6px);
+    left: calc(var(--dw-pivot, 50%) - var(--dw-line, 2px) / 2);
+    width: var(--dw-line, 2px);
     height: calc(4000px + var(--dw-le, 0px));
     background: #fff;
   }
   /* the string is drawn in one piece by .dw-orn::before, so hide the drawing's own copy */
   .dw-orn__string line { display: none; }
+  /* Bows use the same weight as the strings, in screen pixels, on every ornament. */
+  .dw-orn__string path { vector-effect: non-scaling-stroke; stroke-width: var(--dw-line, 2px) !important; }
   .dw-orn__svg {
     display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none;
   }
@@ -120,6 +122,7 @@ __ART3__
   var UNIT = 230.34;
   var SIZE_K = 0.076 * 1.1;   /* ornament base width as a share of the stage */
   var EDGE_PAD = 0.012;       /* ornaments never swing closer than this to a side (share of width) */
+  var LINE_K = 0.00127;       /* string and bow weight as a share of stage width (2.4px at 1920) */
 
   var ART = {
     1: { w: 196.83, h: 867.48, pivot: 98.03, lineEnd: 637.29 },
@@ -141,11 +144,18 @@ __ART3__
 
   var items = [];
   var raf = 0, last = 0, S = 1, G = GRAVITY0;
+  var LINE = 2, DPR = 1, STAGE_X = 0;
   var gifBlob = null, logoUrl = '', tagTimer = 0;
 
   function scale() {
     S = stage.clientWidth / BASE_W;
     G = GRAVITY0 * S;
+    /* One line weight for every string and bow, rounded to whole screen pixels
+       so no line renders thicker or blurrier than another. */
+    DPR = window.devicePixelRatio || 1;
+    LINE = Math.max(1, Math.round(stage.clientWidth * LINE_K * DPR)) / DPR;
+    stage.style.setProperty('--dw-line', LINE + 'px');
+    STAGE_X = stage.getBoundingClientRect().left;
   }
 
   function measure(o) {
@@ -155,7 +165,6 @@ __ART3__
     o.h = o.a.h * px;
     o.el.style.width = o.w + 'px';
     o.el.style.height = o.h + 'px';
-    o.el.style.setProperty('--dw-str', Math.max(1, 3.5 * px) + 'px');
     o.el.style.setProperty('--dw-le', (o.a.lineEnd * px) + 'px');
     o.cx = o.c.x * W;
     o.x = o.cx - o.w / 2;
@@ -174,8 +183,11 @@ __ART3__
   }
 
   function draw(o) {
+    /* Snap so the string's left edge sits exactly on a screen pixel. */
+    var inner = o.pivotX * o.w - LINE / 2;
+    var x = Math.round((STAGE_X + o.x + inner) * DPR) / DPR - STAGE_X - inner;
     o.el.style.transformOrigin = (o.pivotX * 100) + '% ' + (-o.y) + 'px';
-    o.el.style.transform = 'translate3d(' + o.x + 'px,' + o.y + 'px,0) rotate(' + o.angle + 'rad)';
+    o.el.style.transform = 'translate3d(' + x + 'px,' + o.y + 'px,0) rotate(' + o.angle + 'rad)';
   }
 
   function step(o, dt) {
