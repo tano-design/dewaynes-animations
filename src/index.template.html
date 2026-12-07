@@ -71,7 +71,6 @@
   .dw-orn__string line { display: none; }
   .dw-orn__svg {
     display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none;
-    filter: drop-shadow(rgba(0, 0, 0, 0.28) 0px 8px 12px);
   }
   .dw-orn__body { pointer-events: visiblePainted; cursor: pointer; }
   .dw-stage.is-cursorless, .dw-stage.is-cursorless * { cursor: none !important; }
@@ -128,15 +127,16 @@ __ART3__
     3: { w: 155.8, h: 1000.55, pivot: 79.53, lineEnd: 793.11 }
   };
 
-  /* Same order, art, heights, sizes and timing as the site. The columns are
-     pulled in from the edges so every ornament has room to swing. */
+  /* Same order, art, heights and timing as the site. Every ornament is drawn
+     at the same scale (size 1.00), so the strings, bows and outlines all match
+     in weight. The columns are pulled in from the edges so each has room to swing. */
   var ORNAMENTS = [
     { art: 1, x: 0.115, bottom: 0.47, size: 1.00, delay: 0,   spring: 13.0, damp: 0.30, tilt: 7 },
-    { art: 3, x: 0.888, bottom: 0.58, size: 0.92, delay: 70,  spring: 14.5, damp: 0.28, tilt: -8 },
-    { art: 2, x: 0.188, bottom: 0.66, size: 0.86, delay: 170, spring: 15.5, damp: 0.33, tilt: 5 },
-    { art: 1, x: 0.812, bottom: 0.36, size: 1.10, delay: 240, spring: 12.0, damp: 0.27, tilt: -6 },
-    { art: 3, x: 0.255, bottom: 0.38, size: 1.08, delay: 330, spring: 12.5, damp: 0.31, tilt: 4 },
-    { art: 2, x: 0.745, bottom: 0.52, size: 0.84, delay: 400, spring: 16.0, damp: 0.34, tilt: -5 }
+    { art: 3, x: 0.888, bottom: 0.58, size: 1.00, delay: 70,  spring: 14.5, damp: 0.28, tilt: -8 },
+    { art: 2, x: 0.188, bottom: 0.66, size: 1.00, delay: 170, spring: 15.5, damp: 0.33, tilt: 5 },
+    { art: 1, x: 0.812, bottom: 0.36, size: 1.00, delay: 240, spring: 12.0, damp: 0.27, tilt: -6 },
+    { art: 3, x: 0.255, bottom: 0.38, size: 1.00, delay: 330, spring: 12.5, damp: 0.31, tilt: 4 },
+    { art: 2, x: 0.745, bottom: 0.52, size: 1.00, delay: 400, spring: 16.0, damp: 0.34, tilt: -5 }
   ];
 
   var items = [];
