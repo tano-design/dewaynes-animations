@@ -31,9 +31,9 @@ async def main(dry):
         info = await pg.evaluate("dwRender.setup()")
         ts = await pg.evaluate("dwRender.settleTime()")
         out_at = max(ts, 4000) + HOLD
-        end = out_at + 900 + 5 * 60 + 450
+        end = out_at  # straight cut back to the start after the hold
         n = int(round(end / 1000 * FPS))
-        print('stage', info, 'settle ms', round(ts), 'outro at', round(out_at),
+        print('stage', info, 'settle ms', round(ts), 'cut at', round(out_at),
               'frames', n, 'secs', round(n / FPS, 2), flush=True)
         if dry:
             await b.close()
@@ -50,7 +50,7 @@ async def main(dry):
                     "async (src) => { const l = document.getElementById('logo'); l.src = src; await l.decode(); }",
                     f'/renders/tmp/gif/f{gi:03d}.png')
                 cur = gi
-            await pg.evaluate(f"dwRender.frame({t}, {out_at})")
+            await pg.evaluate(f"dwRender.frame({t}, null)")
             await pg.screenshot(path=f'{OUT}/{k:05d}.png')
             if k % 120 == 0:
                 print(k, round(time.time() - t0), 's', flush=True)

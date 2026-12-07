@@ -24,7 +24,7 @@ The intro starts when the hero is at least 40% on screen, so it doesn't play uns
 
 ## Video
 
-`renders/dewaynes-hero-loop-2560x1600.mp4` is a 2560×1600, 60fps H.264 loop of about 10 seconds. The intro plays, the finished logo holds for 4 seconds, then the ornaments lift away and the type fades back to plain blue. The first and last frames are identical, so it loops cleanly.
+`renders/dewaynes-hero-2560x1600.mp4` is a 2560×1600, 60fps H.264 video of about 8.3 seconds. It opens on plain blue, plays the intro, and holds the finished logo for 4 seconds before a straight cut back to the start when looped.
 
 To re-render: split the GIF into `renders/tmp/gif/`, serve the repo folder on port 8765, run `python3 src/capture.py` from the repo root, then encode `renders/tmp/frames/` with ffmpeg.
 
