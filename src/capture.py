@@ -1,6 +1,7 @@
-"""Captures the hero frame by frame for the looping MP4.
+"""Captures the hero frame by frame for the MP4.
 
-Usage: python3 capture.py [dry]
+Usage: python3 capture.py [dry] [--drop MS] [--out DIR]
+  --drop MS  when the ornaments start falling (default 250; 2900 = with the subtitle)
 """
 import asyncio, json, sys, time, os
 from playwright.async_api import async_playwright
@@ -28,7 +29,7 @@ async def main(dry):
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(BASE + '/index.html?render&motion')
         await pg.wait_for_function("window.dwRender && document.fonts.status === 'loaded'")
-        info = await pg.evaluate("dwRender.setup()")
+        info = await pg.evaluate(f"dwRender.setup({DROP})")
         ts = await pg.evaluate("dwRender.settleTime()")
         out_at = max(ts, 4000) + HOLD
         end = out_at  # straight cut back to the start after the hold
@@ -39,7 +40,7 @@ async def main(dry):
             await b.close()
             return
         os.makedirs(OUT, exist_ok=True)
-        await pg.evaluate("dwRender.setup()")
+        await pg.evaluate(f"dwRender.setup({DROP})")
         cur = -1
         t0 = time.time()
         for k in range(n):
@@ -58,4 +59,8 @@ async def main(dry):
         await b.close()
 
 
-asyncio.run(main(len(sys.argv) > 1))
+args = sys.argv[1:]
+DROP = int(args[args.index('--drop') + 1]) if '--drop' in args else 250
+if '--out' in args:
+    OUT = args[args.index('--out') + 1]
+asyncio.run(main('dry' in args))

@@ -343,12 +343,13 @@ __ART3__
     function easeIn(p) { p = Math.max(0, Math.min(1, p)); return p * p * p; }
     window.dwRender = {
       /* Reset and simulate once to find when every ornament has settled. */
-      setup: function () {
+      setup: function (dropAt) {
+        if (dropAt == null) dropAt = 250;
         scale();
         items.forEach(function (o) {
           o.v = 0; o.spin = 0; o.started = false; o.done = false; o.caught = false; o.taut = false;
           measure(o);
-          o.startAt = 250 + o.c.delay;
+          o.startAt = dropAt + o.c.delay;
           o.angle = o.c.tilt * Math.PI / 180;
           o.el.style.visibility = 'hidden';
           draw(o);
