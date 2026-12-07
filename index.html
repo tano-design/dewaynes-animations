@@ -413,12 +413,83 @@
   var fonts = document.fonts ? document.fonts.load('400 20px "Libre Baskerville"').catch(function () {}) : Promise.resolve();
 
   Promise.all([ready, fonts]).then(function () {
+    if (params.has('render')) return;
     if (params.has('autoplay') || !('IntersectionObserver' in window)) { play(); return; }
     var io = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); play(); }
     }, { threshold: 0.4 });
     io.observe(stage);
   });
+
+  /* ---------- Video render mode (?render) ----------
+     Drives the same physics on a fixed clock so every frame is exact.
+     The capture script sets the logo GIF frame for each time itself. */
+  if (params.has('render')) {
+    stage.classList.add('is-cursorless');
+    tag.style.transition = 'none';
+    var R = { t: 0 };
+    function ease(p) { p = Math.max(0, Math.min(1, p)); return p * p * (3 - 2 * p); }
+    function easeIn(p) { p = Math.max(0, Math.min(1, p)); return p * p * p; }
+    window.dwRender = {
+      /* Reset and simulate once to find when every ornament has settled. */
+      setup: function () {
+        scale();
+        items.forEach(function (o) {
+          o.v = 0; o.spin = 0; o.started = false; o.done = false; o.caught = false; o.taut = false;
+          measure(o);
+          o.startAt = 250 + o.c.delay;
+          o.angle = o.c.tilt * Math.PI / 180;
+          o.el.style.visibility = 'hidden';
+          draw(o);
+        });
+        R.t = 0;
+        tag.style.opacity = 0;
+        return { line: LINE, w: stage.clientWidth, h: stage.clientHeight };
+      },
+      settleTime: function () {
+        var snap = items.map(function (o) { return Object.assign({}, o); });
+        var t = 0, h = 1 / 240;
+        while (t < 20000) {
+          var busy = false;
+          items.forEach(function (o) {
+            if (!o.started) { if (t >= o.startAt) o.started = true; else { busy = true; return; } }
+            if (!o.done) { step(o, h); busy = busy || !o.done; }
+          });
+          t += h * 1000;
+          if (!busy) break;
+        }
+        items.forEach(function (o, i) { var keep = o.el; Object.assign(o, snap[i]); o.el = keep; });
+        return t;
+      },
+      /* Advance to time tMs. Outro: from outAt, ornaments lift away and the type fades. */
+      frame: function (tMs, outAt) {
+        var h = 1 / 240;
+        while (R.t + h * 1000 <= tMs + 1e-6) {
+          var now = R.t;
+          items.forEach(function (o) {
+            if (!o.started) { if (now >= o.startAt) o.started = true; else return; }
+            if (!o.done) step(o, h);
+          });
+          R.t += h * 1000;
+        }
+        var n = items.length;
+        items.forEach(function (o, i) {
+          var y = o.y;
+          if (outAt != null && tMs >= outAt) {
+            var p = (tMs - outAt - (n - 1 - i) * 60) / 900;
+            y = o.rest + (-o.h - 60 * S - o.rest) * easeIn(p);
+          }
+          o.el.style.visibility = o.started ? 'visible' : 'hidden';
+          var saved = o.y; o.y = y; draw(o); o.y = saved;
+        });
+        var a = ease((tMs - TAG_AT) / 1100);
+        var fadeOut = outAt != null ? 1 - ease((tMs - outAt - 150) / 800) : 1;
+        tag.style.opacity = a * fadeOut;
+        tag.style.transform = 'translateY(' + ((1 - a) * 0.6) + 'cqw)';
+        logo.style.opacity = fadeOut;
+      }
+    };
+  }
 
   /* Click anywhere on the blue to replay. Add ?noreplay to the URL to turn this off. */
   if (!params.has('noreplay')) {
