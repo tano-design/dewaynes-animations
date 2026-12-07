@@ -9,10 +9,10 @@
 <style>
   /* DeWayne's home hero, rebuilt as a 16:10 stage for the portfolio.
      Everything is sized from the stage width, so it looks the same in any embed size. */
-  @font-face { font-family: "Libre Baskerville"; font-style: normal; font-weight: 500; font-display: block;
-    src: url("assets/fonts/libre-baskerville-latin-500-normal.woff2") format("woff2"); }
-  @font-face { font-family: "Libre Baskerville"; font-style: italic; font-weight: 500; font-display: block;
-    src: url("assets/fonts/libre-baskerville-latin-500-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Libre Baskerville"; font-style: normal; font-weight: 400; font-display: block;
+    src: url("assets/fonts/libre-baskerville-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Libre Baskerville"; font-style: italic; font-weight: 400; font-display: block;
+    src: url("assets/fonts/libre-baskerville-latin-400-italic.woff2") format("woff2"); }
 
   html, body { margin: 0; height: 100%; background: #1f54a3; overflow: hidden; }
   body { display: grid; place-items: center; }
@@ -43,7 +43,7 @@
     margin: 0;
     margin-top: -1cqw;
     font-family: "Libre Baskerville", Georgia, serif;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 2.8cqw;
     line-height: 1.12;
     letter-spacing: -0.005em;
@@ -321,7 +321,7 @@ __ART3__
     .then(function (r) { return r.blob(); })
     .then(function (b) { gifBlob = b; })
     .catch(function () {});
-  var fonts = document.fonts ? Promise.all([document.fonts.load('500 20px "Libre Baskerville"'), document.fonts.load('italic 500 20px "Libre Baskerville"')]).catch(function () {}) : Promise.resolve();
+  var fonts = document.fonts ? document.fonts.load('400 20px "Libre Baskerville"').catch(function () {}) : Promise.resolve();
 
   Promise.all([ready, fonts]).then(function () {
     if (params.has('autoplay') || !('IntersectionObserver' in window)) { play(); return; }
