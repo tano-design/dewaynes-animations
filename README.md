@@ -17,6 +17,24 @@ Live: https://tano-design.github.io/dewaynes-animations/
 
 The intro starts when the hero is at least 40% on screen, so it doesn't play unseen further down a page.
 
+## Direct embed for Cargo (still logo, clickable, custom cursor friendly)
+
+The iframe above can't be clicked through as a link, and a custom cursor stops tracking over it. This version draws straight into the page instead. The logo is a still and the ornaments keep their drop and hover nudge.
+
+1. Load the script once. In Cargo: Site Settings > CSS/HTML > HTML tab.
+
+```html
+<script src="https://tano-design.github.io/dewaynes-animations/embed.js" defer></script>
+```
+
+2. Put the hero wherever you want it, inside your link:
+
+```html
+<a href="PROJECT-PAGE-URL" rel="history"><div data-dw-hero></div></a>
+```
+
+It fills the width it's given at 16:10, drops the ornaments when it scrolls into view, and works on pages Cargo loads without a refresh. Test page: https://tano-design.github.io/dewaynes-animations/embed-demo.html
+
 ## URL options
 
 - `?autoplay` starts right away instead of waiting until it's on screen

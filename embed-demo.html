@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeWayne's Embed Test</title>
+<meta name="claude:search" content="A test page for the DeWayne's hero direct embed. The hero, a still logo with animated hanging ornaments on brand blue, sits inside a link like a portfolio thumbnail, with a custom cursor dot following the mouse to show the link and cursor both work over it.">
+<style>
+  /* Stand-in for a Cargo page: a link around the hero and a custom cursor. */
+  :root { color-scheme: light; }
+  html, body { margin: 0; background: #f4f2ee; font: 16px/1.5 system-ui, sans-serif; color: #111; cursor: none; }
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+  p { margin: 0 0 20px; color: #555; }
+  a.project { display: block; color: inherit; text-decoration: none; cursor: none; }
+  a.project .cap { display: block; margin-top: 10px; font-weight: 600; }
+  #status { margin-top: 16px; font-size: 14px; color: #1f54a3; min-height: 1.5em; }
+  .cursor { position: fixed; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    background: #111; pointer-events: none; z-index: 9999; transition: width .2s, height .2s, margin .2s, background .2s; mix-blend-mode: difference; }
+  .cursor.on-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Embed test</h1>
+  <p>The hero below sits inside a link, the way a Cargo project thumbnail does. The dot is a stand-in for a custom cursor.</p>
+  <a class="project" href="#project-page" id="link">
+    <div data-dw-hero></div>
+    <span class="cap">DeWayne's website redesign</span>
+  </a>
+  <div id="status"></div>
+</main>
+<div class="cursor" id="cursor"></div>
+<script src="embed.js" defer></script>
+<script>
+{
+  const c = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    c.classList.toggle('on-link', !!e.target.closest('a'));
+  });
+  document.getElementById('link').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('status').textContent = 'Link clicked: this would open the project page.';
+  });
+}
+</script>
+</body>
+</html>
