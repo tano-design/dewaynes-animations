@@ -31,8 +31,10 @@
   var ART_SVG = { 1: __ART1__, 2: __ART2__, 3: __ART3__ };
 
   var CSS = [
-    ':host{display:block;width:100%;aspect-ratio:16/10;contain:layout paint;}',
-    '.stage{position:relative;width:100%;height:100%;background:#1f54a3;overflow:hidden;isolation:isolate;container-type:size;}',
+    ':host{display:block;width:100%;aspect-ratio:16/10;contain:layout paint;overflow:hidden;}',
+    '.stage{position:relative;width:100%;height:100%;background:#1f54a3;overflow:hidden;isolation:isolate;container-type:size;transition:transform 1.2s cubic-bezier(0.2,0.7,0.2,1);}',
+    /* same slow 2% zoom the portfolio's custom cursor gives other index heroes */
+    ':host(.xh-hover) .stage{transform:scale(1.02);}',
     '.mark{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;pointer-events:none;}',
     '.mark img{display:block;width:40cqw;aspect-ratio:1920/942;height:auto;}',
     '.mark p{margin:-1cqw 0 0;font-family:"' + FONT + '",Georgia,serif;font-weight:400;font-size:2.8cqw;line-height:1.12;letter-spacing:-0.005em;color:#fff;white-space:nowrap;}',
@@ -166,8 +168,6 @@
       layer.appendChild(el);
       var o = { c: c, a: a, pivotX: a.pivot / a.w, el: el, angle: 0, spin: 0, y: 0, v: 0 };
       el.style.setProperty('--pv', (o.pivotX * 100) + '%');
-      var body = el.querySelector('.dw-orn__body');
-      if (body) body.addEventListener('pointerenter', function (e) { nudge(o, e); });
       items.push(o);
     });
 
@@ -188,6 +188,31 @@
       if (!reduce) wake();
     }
 
+    /* Hover is worked out from the mouse position, not from hover events on the ornaments,
+       so it still works when a custom cursor lays an invisible layer over the page. */
+    var hoverO = null;
+    function ornAt(x, y) {
+      var list = root.elementsFromPoint ? root.elementsFromPoint(x, y) : [];
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i].closest && list[i].closest('.dw-orn__body');
+        if (b) { for (var j = 0; j < items.length; j++) if (items[j].el.contains(b)) return items[j]; }
+      }
+      return null;
+    }
+    function onMove(e) {
+      if (e.pointerType === 'touch') return;
+      var r = host.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom;
+      var o = inside ? ornAt(e.clientX, e.clientY) : null;
+      if (o && o !== hoverO) nudge(o, e);
+      hoverO = o;
+    }
+    document.addEventListener('pointermove', onMove, { passive: true });
+    host.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return;
+      var o = ornAt(e.clientX, e.clientY); if (o) nudge(o, e);
+    }, { passive: true });
+
     var ro = new ResizeObserver(function () {
       scale();
       items.forEach(function (o) { measure(o); if (o.done) o.y = o.rest; draw(o); });
@@ -207,6 +232,7 @@
       destroy: function () {
         alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
         window.removeEventListener('scroll', onScroll);
+        document.removeEventListener('pointermove', onMove);
         host.__dw = null;
       }
     };
