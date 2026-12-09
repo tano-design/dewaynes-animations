@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeWayne's timeline</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--dw-navy:#172b4d;--font-heading-family:"Libre Baskerville", serif;--dw-wrap:1240px;--dw-pad:clamp(20px, 5vw, 64px);--dw-blue:#1f54a3;--dw-tint:#eaf0fa;--font-body-family:Inter, sans-serif;--dw-sky:#bfe4ff;--dw-muted:#4a4a46;--dw-ink:#2b2b2b;--c-brand:#1f54a3;--dur-soft:.28s;--c-sky:#bfe4ff;--c-navy:#172b4d}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#2b2b2b;font-family:Inter,sans-serif;font-size:18px;line-height:1.6;letter-spacing:.6px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+.dw-about{padding:40px 0 56px}
+@keyframes dw-cz-hop { 
+  0% { translate: 0px; }
+  45% { translate: 0px -12px; }
+  100% { translate: 0px; }
+}
+@keyframes dw-cz-fade { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes dw-fv-open { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes dw-fv-right { 
+  0% { opacity: 0; transform: translate(28px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dw-fv-left { 
+  0% { opacity: 0; transform: translate(-28px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dash { 
+  0% { stroke-dashoffset: 280; }
+  50% { stroke-dashoffset: 75; transform: rotate(135deg); }
+  100% { stroke-dashoffset: 280; transform: rotate(450deg); }
+}
+.dw-about { --dw-navy: #172b4d; --dw-blue: #1f54a3; --dw-blue-dark: #163d7d; --dw-sky: #bfe4ff; --dw-tint: #eaf0fa; --dw-ink: #2b2b2b; --dw-muted: #4a4a46; --dw-line: #e6e4de; --dw-wrap: 1240px; --dw-pad: clamp(20px, 5vw, 64px); color: var(--dw-navy); }
+.shopify-section:has(.dw-teamband):has(+ .shopify-section .dw-about__closing) .dw-teamband:not(.dw-teamband--contained) { margin-bottom: 0px !important; }
+.dw-about__hook { position: relative; margin: clamp(20px, 2.5vw, 32px) 12px 0px; padding: clamp(24px, 2.6vw, 36px) clamp(24px, 6vw, 88px); background: rgb(31, 84, 163); border-radius: 20px; text-align: center; color: rgb(255, 255, 255); }
+.dw-about__hook p { margin: 0px; max-width: none; text-wrap: balance; font-family: var(--font-heading-family); font-weight: 400; font-size: clamp(20px, 1.9vw, 28px) !important; line-height: 1.4 !important; color: rgb(255, 255, 255) !important; }
+@media screen and (max-width: 749px){.dw-about__hook { margin: 16px 10px 0px; padding: 22px 20px; }}
+@media screen and (max-width: 749px){.dw-about__hook p { font-size: 20px !important; }}
+.dw-about__cz { max-width: var(--dw-wrap); margin: clamp(24px, 3vw, 40px) auto clamp(56px, 8vw, 96px); padding: 0 var(--dw-pad); }
+.dw-about__cz-stage { position: relative; height: var(--cz-h, 440px); width: var(--cz-vw, 100vw); margin: 0 0 0 calc(50% - var(--cz-vw, 100vw) / 2); perspective: 1500px; perspective-origin: 50% 30%; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; }
+.dw-about__cz-stage.is-dragging { cursor: grabbing; }
+.dw-about__cz-stage:focus-visible { outline: 3px solid var(--dw-blue); outline-offset: -3px; }
+.dw-about__cz-ring { position: absolute; left: 50%; top: var(--cz-top, 230px); width: 0px; height: 0px; transform-style: preserve-3d; }
+.dw-about__cz-pol { position: absolute; left: calc(var(--cz-w, 204px) / -2); top: calc(var(--cz-w, 204px) * -.5); width: var(--cz-w, 204px); box-sizing: border-box; margin: 0px; padding: 10px 10px 0px; background: rgb(255, 255, 255); border: 0px; border-radius: 2px; box-shadow: rgba(10, 25, 50, 0.28) 0px 12px 26px; font: inherit; color: rgb(17, 17, 17); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity 0.5s, filter 0.5s, box-shadow 0.5s; }
+.dw-about__cz-pol.is-front { box-shadow: rgba(10, 25, 50, 0.35) 0px 18px 36px; }
+.dw-about__cz-pol:focus-visible { outline: 3px solid var(--dw-blue); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) and (min-width: 750px){.dw-about__cz-stage:not(.is-dragging) .dw-about__cz-pol:hover { animation: 0.52s cubic-bezier(0.3, 0.7, 0.4, 1) 0s 1 normal none running dw-cz-hop; }}
+.dw-about__cz-img { display: block; aspect-ratio: 5 / 4; overflow: hidden; background: var(--dw-tint); }
+.dw-about__cz-img img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.dw-about__cz-ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: rgb(138, 154, 181); }
+.dw-about__cz-cap { display: block; padding: 8px 4px 10px; font-family: Caveat, "Bradley Hand", cursive; font-size: clamp(22px,calc(var(--cz-w, 204px) * .1),34px); font-weight: 500; line-height: 1; text-align: center; }
+.dw-about__cz-arrows { position: absolute; left: 0px; right: 0px; bottom: 14px; display: flex; justify-content: center; gap: 12px; z-index: 300; }
+.dw-about__cz-arrow { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0px 18px; background: rgb(255, 255, 255); border: 1px solid rgb(213, 221, 235); border-radius: 999px; font-family: var(--font-body-family); font-size: 15px; color: var(--dw-navy); cursor: pointer; transition: background-color 0.28s, border-color 0.28s; }
+.dw-about__cz-arrow:hover { background: var(--dw-sky); border-color: var(--dw-sky); }
+.dw-about__cz-arrow:focus-visible { outline: 3px solid var(--dw-blue); outline-offset: 2px; }
+.dw-about__cz-arrows--below { display: contents; }
+.dw-about__cz-nav { display: grid; grid-template-columns: auto minmax(0px, 1fr) auto; column-gap: clamp(16px, 2.5vw, 32px); margin-top: 34px; }
+.dw-about__cz-nav .dw-about__cz-ticks { grid-area: 1 / 2; margin: 0px; }
+.dw-about__cz-nav [data-cz-step="-1"] { grid-area: 1 / 1; align-self: start; margin-top: -23px; }
+.dw-about__cz-nav [data-cz-step="1"] { grid-area: 1 / 3; align-self: start; margin-top: -23px; }
+.dw-about__cz-ticks { display: grid; grid-template-columns: repeat(var(--cz-n, 7),minmax(0,1fr)); margin: 22px 0px 0px; padding: 0px; list-style: none; position: relative; }
+.dw-about__cz-ticks::before { content: ""; position: absolute; top: -3px; left: calc(50% / var(--cz-n, 7)); right: calc(50% / var(--cz-n, 7)); height: 3px; background: var(--dw-blue); }
+.dw-about__cz-tick { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin: 0px; padding: 0px 2px 4px; background: none; border: 0px; font: inherit; color: var(--dw-muted); cursor: pointer; }
+.dw-about__cz-tick i { position: relative; z-index: 1; width: 15px; height: 15px; margin-top: -9px; background: rgb(255, 255, 255); border: 3px solid var(--dw-blue); border-radius: 50%; box-sizing: border-box; transition: background-color 0.28s; }
+.dw-about__cz-tick span { font-family: var(--font-body-family); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 0.28s; }
+.dw-about__cz-tick:hover span, .dw-about__cz-tick.is-active span { color: var(--dw-blue); }
+.dw-about__cz-tick.is-active span { font-weight: 600; }
+.dw-about__cz-tick.is-active i { background: var(--dw-blue); }
+.dw-about__cz-tick:focus-visible { outline: 3px solid var(--dw-blue); outline-offset: 3px; border-radius: 6px; }
+.dw-about__cz-reader { margin-top: 24px; padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 64px); background: var(--dw-tint); border-radius: 20px; text-align: left; overflow: hidden; transition: height 0.42s; }
+.dw-about__cz-panel { display: none; min-width: 0px; }
+.dw-about__cz-panel.is-active { display: block; animation: 0.42s ease 0s 1 normal none running dw-cz-fade; }
+.dw-about__cz-head { display: flex; align-items: baseline; gap: 16px; margin: 0px 0px 18px; min-width: 0px; }
+.dw-about__cz-year, .dw-about__cz-title { margin: 0px; font-family: var(--font-heading-family); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px) !important; line-height: 1.2 !important; }
+.dw-about__cz-year { flex: 0 0 auto; color: var(--dw-blue) !important; }
+.dw-about__cz-year::after { content: ""; display: inline-block; width: 1px; height: 0.8em; margin-left: 16px; background: rgb(185, 198, 220); vertical-align: -0.05em; }
+.dw-about__cz-title { min-width: 0px; text-wrap: balance; color: var(--dw-navy) !important; }
+.dw-about__cz-panel .dw-about__body { max-width: 75ch; }
+@media screen and (max-width: 749px){.dw-about__cz-head { display: block; margin-bottom: 14px; }}
+@media screen and (max-width: 749px){.dw-about__cz-year { display: block; margin-bottom: 10px; font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0.08em; font-size: 14px !important; line-height: 1.2 !important; }}
+@media screen and (max-width: 749px){.dw-about__cz-year::after { display: none; }}
+@media screen and (max-width: 749px){.dw-about__cz-title { font-size: 26px !important; }}
+@media (prefers-reduced-motion: reduce){.dw-about__cz-pol, .dw-about__cz-reader { transition: none; }}
+@media (prefers-reduced-motion: reduce){.dw-about__cz-panel.is-active { animation: auto ease 0s 1 normal none running none; }}
+@media (prefers-reduced-motion: reduce){.dw-about__cz-stage .dw-about__cz-pol:hover { animation: auto ease 0s 1 normal none running none !important; }}
+@media screen and (max-width: 749px){.dw-about__cz-nav { display: block; margin-top: 22px; }}
+@media screen and (max-width: 749px){.dw-about__cz-nav [data-cz-step] { margin-top: 0px; }}
+@media screen and (max-width: 749px){.dw-about__cz-arrows--below { display: flex; position: static; gap: 8px; margin-top: 14px; }}
+@media screen and (max-width: 749px){.dw-about__cz-arrow { gap: 4px; min-height: 34px; padding: 0px 12px; font-size: 13px; }}
+@media screen and (max-width: 749px){.dw-about__cz-arrow svg { width: 14px; height: 14px; }}
+@media screen and (max-width: 749px){.dw-about__cz-tick span { visibility: hidden; font-size: 13px; }}
+@media screen and (max-width: 749px){.dw-about__cz-tick.is-active span { visibility: visible; }}
+@media screen and (max-width: 749px){.dw-about__cz-tick i { width: 13px; height: 13px; margin-top: -8px; }}
+@media screen and (max-width: 749px){.dw-about__cz-reader { margin-left: calc(10px - var(--dw-pad)); margin-right: calc(10px - var(--dw-pad)); padding: 28px 20px; }}
+.dw-about__tl-ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; aspect-ratio: 4 / 3; background: rgb(255, 255, 255); border: 1.5px dashed rgb(185, 198, 220); border-radius: 12px; box-sizing: border-box; color: rgb(138, 154, 181); }
+.dw-about__tl-ph span { font-family: var(--font-body-family); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.dw-about__label { display: flex; align-items: center; gap: 10px; margin: 0px 0px 14px; font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px !important; color: var(--dw-blue) !important; }
+.dw-about__label span { font-family: var(--font-heading-family); font-size: 20px; letter-spacing: 0px; }
+.dw-about__lede p { margin: 0px; font-family: var(--font-body-family); font-size: 18px !important; line-height: 1.7 !important; color: var(--dw-ink) !important; }
+.dw-about__body { max-width: 62ch; }
+.dw-about__body p { margin: 0px 0px 1.1em; font-family: var(--font-body-family); font-size: 18px !important; line-height: 1.7 !important; color: var(--dw-ink) !important; }
+.dw-about__body p:last-child { margin-bottom: 0px; }
+.dw-about__arrow { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0px; background: rgb(255, 255, 255); border: 1px solid rgb(217, 214, 207); border-radius: 50%; color: var(--dw-navy); cursor: pointer; transition: background-color 0.28s, border-color 0.28s, opacity 0.2s; }
+.dw-about__arrow:hover:not(:disabled) { background: var(--dw-sky); border-color: var(--dw-sky); }
+.dw-about__arrow:disabled { opacity: 0.35; cursor: default; }
+.dw-about__photo { flex: 0 0 calc((100% - (var(--dw-per-page) - 1) * 24px) / var(--dw-per-page)); min-width: 0px; }
+.dw-about__photo figure { margin: 0px; }
+.dw-about__photo-media { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: rgb(233, 230, 223); }
+.dw-about__photo-media img { display: block; width: 100%; object-fit: cover; object-position: 50% var(--dw-fy, 50%); pointer-events: none; user-select: none; height: 100% !important; }
+.dw-about__photo-media .dw-about__tl-ph { border-color: rgb(207, 203, 194); color: rgb(168, 164, 155); background: rgb(241, 239, 234); }
+.dw-about__photo-year { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: rgb(255, 255, 255); border-radius: 4px; font-family: var(--font-heading-family); font-size: 15px; color: var(--dw-navy); }
+.dw-about__photo figcaption { margin-top: 14px; font-family: var(--font-body-family); font-size: 16px; line-height: 1.45; color: var(--dw-muted); }
+.dw-about__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0px 28px; border-radius: 6px; font-family: var(--font-body-family); font-size: 17px; font-weight: 600; text-decoration: none; }
+.dw-about__feature .dw-about__btn { margin-top: 28px; }
+.dw-about__btn--blue { background: var(--dw-blue); color: rgb(255, 255, 255); border: 1.5px solid var(--dw-blue); transition: background-color 0.28s, border-color 0.28s, color 0.28s; }
+.dw-about__btn--blue:hover, .dw-about__btn--blue:focus-visible { background: rgb(191, 228, 255); border-color: rgb(191, 228, 255); color: rgb(23, 43, 77); }
+.dw-about__btn--white { background: rgb(255, 255, 255); color: var(--dw-navy); }
+.dw-about__btn--white:hover { background: var(--dw-sky); color: var(--dw-navy); }
+.dw-about__btn--outline { border: 1.5px solid rgb(255, 255, 255); color: rgb(255, 255, 255); }
+.dw-about__btn--outline:hover { background: rgba(255, 255, 255, 0.12); color: rgb(255, 255, 255); }
+.dw-about__closing { margin: 0px; padding: clamp(56px,8vw,104px) var(--dw-pad); background: var(--dw-navy); border-radius: 0px; text-align: center; color: rgb(255, 255, 255); }
+.dw-about__closing-title { margin: 0px; font-family: var(--font-heading-family); font-weight: 400; font-size: clamp(34px, 4vw, 54px) !important; line-height: 1.1 !important; color: rgb(255, 255, 255) !important; }
+.dw-about__closing-text { max-width: 46ch; margin: 18px auto 0px; line-height: 1.6; font-size: 18px !important; color: rgb(255, 255, 255) !important; }
+.dw-about__closing-address { margin: 10px auto 0px; font-size: 17px !important; color: rgb(223, 230, 242) !important; }
+.dw-about__closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+@media screen and (max-width: 749px){.dw-about__photo { flex-basis: 100%; }}
+@media screen and (max-width: 749px){.dw-about__closing { margin: 0px; }}
+@media screen and (max-width: 749px){.dw-about__body p, .dw-about__lede p { font-size: 17px !important; }}
+@media screen and (max-width: 749px){.dw-about__closing-actions .dw-about__btn { width: 100%; }}
+.dw-about__cz-reader { position: relative; }
+.dw-about__fv { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: var(--dw-navy); }
+.dw-about__fv::backdrop { background: rgba(12, 22, 40, 0.82); }
+.dw-about__fv[open] { animation: 0.28s ease 0s 1 normal none running dw-fv-open; }
+.dw-about__fv-shell { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 32px 24px; }
+.dw-about__fv-card { position: relative; display: flex; flex-direction: column; width: min(1120px, 100%); height: min(680px, -64px + 100vh); background: rgb(255, 255, 255); border-radius: 20px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 30px 80px; }
+.dw-about__fv-slide { flex: 1 1 0%; min-height: 0px; display: grid; grid-template-columns: minmax(0px, 1.35fr) minmax(0px, 1fr); }
+.dw-about__fv-slide[hidden] { display: none; }
+.dw-about__fv-slide.from-right { animation: 0.38s ease 0s 1 normal none running dw-fv-right; }
+.dw-about__fv-slide.from-left { animation: 0.38s ease 0s 1 normal none running dw-fv-left; }
+.dw-about__fv-media { display: flex; align-items: center; justify-content: center; min-height: 0px; background: var(--dw-tint); overflow: hidden; }
+.dw-about__fv-media img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.dw-about__fv-ph { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 15px; color: rgb(111, 126, 153); }
+.dw-about__fv-text { min-height: 0px; overflow-y: auto; padding: 48px 44px 28px; }
+.dw-about__fv-year { margin: 0px 0px 6px; font-family: var(--font-heading-family); font-size: 22px !important; line-height: 1.2 !important; color: var(--dw-blue) !important; }
+.dw-about__fv-title { margin: 0px 0px 18px; font-family: var(--font-heading-family); font-weight: 400; text-wrap: balance; font-size: clamp(26px, 2.4vw, 34px) !important; line-height: 1.2 !important; color: var(--dw-navy) !important; }
+.dw-about__fv-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 20px; border-top: 1px solid rgb(230, 228, 222); }
+.dw-about__fv-bar .dw-about__cz-arrow { display: none; }
+.dw-about__fv-count { font-size: 15px; color: rgb(74, 74, 70); font-variant-numeric: tabular-nums; }
+.dw-about__fv-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0px; border: 0px; border-radius: 50%; background: rgb(255, 255, 255); color: var(--dw-navy); cursor: pointer; box-shadow: rgba(0, 0, 0, 0.22) 0px 6px 18px; transition: background-color 0.2s, color 0.2s; }
+.dw-about__fv-btn:hover { background: var(--dw-sky); }
+.dw-about__fv-btn:focus-visible { outline: 3px solid var(--dw-sky); outline-offset: 3px; }
+.dw-about__fv-close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 48px; height: 48px; }
+@media screen and (max-width: 989px){.dw-about__fv-shell { padding: 10px; gap: 0px; }}
+@media screen and (max-width: 989px){.dw-about__fv-side { display: none; }}
+@media screen and (max-width: 989px){.dw-about__fv-card { height: calc(100dvh - 20px); border-radius: 16px; }}
+@media screen and (max-width: 989px){.dw-about__fv-slide { display: flex; flex-direction: column; }}
+@media screen and (max-width: 989px){.dw-about__fv-media { flex: 0 0 auto; height: 42dvh; }}
+@media screen and (max-width: 989px){.dw-about__fv-text { flex: 1 1 0%; padding: 24px 22px 20px; }}
+@media screen and (max-width: 989px){.dw-about__fv-bar { justify-content: space-between; padding: 12px 14px; }}
+@media screen and (max-width: 989px){.dw-about__fv-bar .dw-about__cz-arrow { display: inline-flex; min-height: 44px; padding: 0px 16px; font-size: 15px; }}
+@media screen and (max-width: 989px){.dw-about__fv-close { top: 20px; right: 20px; width: 44px; height: 44px; }}
+@media (prefers-reduced-motion: reduce){.dw-about__fv[open], .dw-about__fv-slide.from-right, .dw-about__fv-slide.from-left { animation: auto ease 0s 1 normal none running none; }}
+.dw-about__cz-hint { position: absolute; right: 12px; bottom: 12px; display: inline-flex; color: var(--dw-blue); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.dw-about__cz.has-fv .dw-about__cz-pol.is-front .dw-about__cz-hint { opacity: 1; }
+.dw-about__cz-stage.is-dragging .dw-about__cz-hint { opacity: 0 !important; }
+@media screen and (max-width: 749px){.dw-about__cz-hint { right: 9px; bottom: 9px; }}
+@media screen and (max-width: 749px){.dw-about__cz-hint svg { width: 16px; height: 16px; }}
+.dw-about__cz-full { position: absolute; top: clamp(20px, 3vw, 40px); right: clamp(20px, 3.5vw, 48px); display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0px; border: 1px solid rgb(213, 221, 235); border-radius: 50%; background: rgb(255, 255, 255); color: var(--dw-blue); cursor: pointer; transition: background-color 0.28s, border-color 0.28s; }
+.dw-about__cz.has-fv .dw-about__cz-full { display: inline-flex; }
+.dw-about__cz-full:hover { background: var(--dw-sky); border-color: var(--dw-sky); }
+.dw-about__cz-full:focus-visible { outline: 3px solid var(--dw-blue); outline-offset: 2px; }
+.dw-about__cz.has-fv .dw-about__cz-reader .dw-about__cz-head { padding-right: 56px; }
+.dw-about__cz.has-fv .dw-about__cz-stage:not(.is-dragging) .dw-about__cz-pol.is-front { cursor: zoom-in; }
+@media screen and (max-width: 749px){.dw-about__cz-full { top: 18px; right: 16px; width: 36px; height: 36px; }}
+@media screen and (max-width: 749px){.dw-about__cz-full svg { width: 16px; height: 16px; }}
+@media screen and (max-width: 749px){.dw-about__cz.has-fv .dw-about__cz-reader .dw-about__cz-head { padding-right: 0px; }}
+@media screen and (max-width: 749px){.dw-about__cz.has-fv .dw-about__cz-reader .dw-about__cz-year { padding-right: 52px; }}
+.dw-about__hook { padding-top: 40px !important; padding-bottom: 32px !important; }
+.dw-about__stats, .dw-about__closing { margin-left: 0px !important; margin-right: 0px !important; border-radius: 0px !important; }
+.dw-about__closing { background: var(--c-brand) !important; }
+.dw-about__closing-address { color: rgb(232, 241, 251) !important; }
+.dw-about__closing .dw-about__btn--white, .dw-about__closing .dw-about__btn--outline { transition: background-color var(--dur-soft) ease,border-color var(--dur-soft) ease; background: rgb(255, 255, 255) !important; color: var(--c-brand) !important; border: 1.5px solid rgb(255, 255, 255) !important; }
+.dw-about__closing .dw-about__btn--outline { background: transparent !important; color: rgb(255, 255, 255) !important; }
+.dw-about__closing .dw-about__btn--white:hover, .dw-about__closing .dw-about__btn--outline:hover { background: var(--c-sky) !important; border-color: var(--c-sky) !important; color: var(--c-navy) !important; }
+</style></head>
+<body>
+<div class="dw-about" id="DwAbout-template--28698248741013__dw_about">
+<div class="dw-about__cz" data-cz="">
+<div aria-label="Timeline photos. Use the left and right arrow keys to turn." aria-roledescription="carousel" class="dw-about__cz-stage" data-cz-stage="" role="group" tabindex="0">
+<div class="dw-about__cz-ring" data-cz-ring=""><button aria-label="1991, Pumpkin Stand Opens" class="dw-about__cz-pol is-front" data-cz-pol="0" type="button">
+<span class="dw-about__cz-img"><img alt="" draggable="false" height="522" loading="eager" src="images/photo-01.jpg" width="800"/>
+</span>
+<span class="dw-about__cz-cap">1991</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="1992, Tina &amp; DeWayne Start Dating" class="dw-about__cz-pol" data-cz-pol="1" type="button">
+<span class="dw-about__cz-img"><span aria-hidden="true" class="dw-about__cz-ph"><svg fill="none" height="36" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="36"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg></span></span>
+<span class="dw-about__cz-cap">1992</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="1995, First Move" class="dw-about__cz-pol" data-cz-pol="2" type="button">
+<span class="dw-about__cz-img"><img alt="" draggable="false" height="515" loading="eager" src="images/photo-02.jpg" width="800"/>
+</span>
+<span class="dw-about__cz-cap">1995</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="1997, DeWayne and Tina Marry" class="dw-about__cz-pol" data-cz-pol="3" type="button">
+<span class="dw-about__cz-img"><span aria-hidden="true" class="dw-about__cz-ph"><svg fill="none" height="36" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="36"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg></span></span>
+<span class="dw-about__cz-cap">1997</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="1999, 2nd Move, Six Acres" class="dw-about__cz-pol" data-cz-pol="4" type="button">
+<span class="dw-about__cz-img"><img alt="" draggable="false" height="485" loading="eager" src="images/photo-03.jpg" width="800"/>
+</span>
+<span class="dw-about__cz-cap">1999</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="2010, The Original Ladies Boutique" class="dw-about__cz-pol" data-cz-pol="5" type="button">
+<span class="dw-about__cz-img"><span aria-hidden="true" class="dw-about__cz-ph"><svg fill="none" height="36" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="36"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg></span></span>
+<span class="dw-about__cz-cap">2010</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="2015, The Atrium and Christmas Land" class="dw-about__cz-pol" data-cz-pol="6" type="button">
+<span class="dw-about__cz-img"><img alt="" draggable="false" height="600" loading="eager" src="images/photo-04.jpg" width="800"/>
+</span>
+<span class="dw-about__cz-cap">2015</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="2016, A New Tower Entrance &amp; Boutique" class="dw-about__cz-pol" data-cz-pol="7" type="button">
+<span class="dw-about__cz-img"><span aria-hidden="true" class="dw-about__cz-ph"><svg fill="none" height="36" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="36"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg></span></span>
+<span class="dw-about__cz-cap">2016</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="2017, The Men's Shoppe" class="dw-about__cz-pol" data-cz-pol="8" type="button">
+<span class="dw-about__cz-img"><span aria-hidden="true" class="dw-about__cz-ph"><svg fill="none" height="36" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="36"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg></span></span>
+<span class="dw-about__cz-cap">2017</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="2019, The Sweet Shop" class="dw-about__cz-pol" data-cz-pol="9" type="button">
+<span class="dw-about__cz-img"><img alt="" draggable="false" height="1067" loading="eager" src="images/photo-05.jpg" width="800"/>
+</span>
+<span class="dw-about__cz-cap">2019</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button><button aria-label="2025, Christmas Land Year-Round" class="dw-about__cz-pol" data-cz-pol="10" type="button">
+<span class="dw-about__cz-img"><img alt="" draggable="false" height="480" loading="eager" src="images/photo-06.jpg" width="800"/>
+</span>
+<span class="dw-about__cz-cap">2025</span>
+<span aria-hidden="true" class="dw-about__cz-hint"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+</button></div>
+</div>
+<div class="dw-about__cz-nav">
+<ol class="dw-about__cz-ticks" role="list" style="--cz-n: 11;"><li>
+<button aria-label="Show 1991" class="dw-about__cz-tick is-active" data-cz-tick="0" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">1991</span>
+</button>
+</li><li>
+<button aria-label="Show 1992" class="dw-about__cz-tick" data-cz-tick="1" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">1992</span>
+</button>
+</li><li>
+<button aria-label="Show 1995" class="dw-about__cz-tick" data-cz-tick="2" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">1995</span>
+</button>
+</li><li>
+<button aria-label="Show 1997" class="dw-about__cz-tick" data-cz-tick="3" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">1997</span>
+</button>
+</li><li>
+<button aria-label="Show 1999" class="dw-about__cz-tick" data-cz-tick="4" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">1999</span>
+</button>
+</li><li>
+<button aria-label="Show 2010" class="dw-about__cz-tick" data-cz-tick="5" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">2010</span>
+</button>
+</li><li>
+<button aria-label="Show 2015" class="dw-about__cz-tick" data-cz-tick="6" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">2015</span>
+</button>
+</li><li>
+<button aria-label="Show 2016" class="dw-about__cz-tick" data-cz-tick="7" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">2016</span>
+</button>
+</li><li>
+<button aria-label="Show 2017" class="dw-about__cz-tick" data-cz-tick="8" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">2017</span>
+</button>
+</li><li>
+<button aria-label="Show 2019" class="dw-about__cz-tick" data-cz-tick="9" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">2019</span>
+</button>
+</li><li>
+<button aria-label="Show 2025" class="dw-about__cz-tick" data-cz-tick="10" type="button">
+<i aria-hidden="true"></i>
+<span aria-hidden="true">2025</span>
+</button>
+</li></ol>
+<div class="dw-about__cz-arrows dw-about__cz-arrows--below">
+<button aria-label="Earlier year" class="dw-about__cz-arrow" data-cz-step="-1" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 18l-6-6 6-6"></path></svg>Earlier</button>
+<button aria-label="Later year" class="dw-about__cz-arrow" data-cz-step="1" type="button">Later<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div><dialog aria-label="Our history, full view" class="dw-about__fv" data-fv="">
+<div class="dw-about__fv-shell">
+<button aria-label="Close full view" class="dw-about__fv-btn dw-about__fv-close" data-fv-close="" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button aria-label="Earlier year" class="dw-about__fv-btn dw-about__fv-side dw-about__fv-side--prev" data-fv-step="-1" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div class="dw-about__fv-card" data-fv-card=""><article class="dw-about__fv-slide is-active" data-fv-slide="">
+<div class="dw-about__fv-media"><img draggable="false" height="1043" loading="eager" src="images/photo-01.jpg" width="1600"/>
+</div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">1991</p><h3 class="dw-about__fv-title">Pumpkin Stand Opens</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 1991 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><span class="dw-about__fv-ph"><svg aria-hidden="true" fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="40"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>Photo coming soon</span></div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">1992</p><h3 class="dw-about__fv-title">Tina &amp; DeWayne Start Dating</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 1992 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><img draggable="false" height="1031" loading="eager" src="images/photo-02.jpg" width="1600"/>
+</div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">1995</p><h3 class="dw-about__fv-title">First Move</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 1995 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><span class="dw-about__fv-ph"><svg aria-hidden="true" fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="40"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>Photo coming soon</span></div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">1997</p><h3 class="dw-about__fv-title">DeWayne and Tina Marry</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 1997 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><img draggable="false" height="971" loading="eager" src="images/photo-03.jpg" width="1600"/>
+</div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">1999</p><h3 class="dw-about__fv-title">2nd Move, Six Acres</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 1999 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><span class="dw-about__fv-ph"><svg aria-hidden="true" fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="40"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>Photo coming soon</span></div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">2010</p><h3 class="dw-about__fv-title">The Original Ladies Boutique</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 2010 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><img draggable="false" height="1200" loading="eager" src="images/photo-04.jpg" width="1600"/>
+</div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">2015</p><h3 class="dw-about__fv-title">The Atrium and Christmas Land</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 2015 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><span class="dw-about__fv-ph"><svg aria-hidden="true" fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="40"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>Photo coming soon</span></div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">2016</p><h3 class="dw-about__fv-title">A New Tower Entrance &amp; Boutique</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 2016 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><span class="dw-about__fv-ph"><svg aria-hidden="true" fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="40"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>Photo coming soon</span></div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">2017</p><h3 class="dw-about__fv-title">The Men's Shoppe</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 2017 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><img draggable="false" height="2133" loading="eager" src="images/photo-05.jpg" width="1600"/>
+</div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">2019</p><h3 class="dw-about__fv-title">The Sweet Shop</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 2019 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><article class="dw-about__fv-slide" data-fv-slide="" hidden="">
+<div class="dw-about__fv-media"><img draggable="false" height="960" loading="eager" src="images/photo-06.jpg" width="1600"/>
+</div>
+<div class="dw-about__fv-text">
+<p class="dw-about__fv-year">2025</p><h3 class="dw-about__fv-title">Christmas Land Year-Round</h3><div class="dw-about__body dw-about__fv-body"><p>The full story of 2025 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div>
+</article><div class="dw-about__fv-bar">
+<button aria-label="Earlier year" class="dw-about__cz-arrow" data-fv-step="-1" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 18l-6-6 6-6"></path></svg>Earlier</button>
+<span aria-live="polite" class="dw-about__fv-count" data-fv-count="">1 of 11</span>
+<button aria-label="Later year" class="dw-about__cz-arrow" data-fv-step="1" type="button">Later<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+<button aria-label="Later year" class="dw-about__fv-btn dw-about__fv-side dw-about__fv-side--next" data-fv-step="1" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</dialog>
+<div aria-live="polite" class="dw-about__cz-reader">
+<button aria-haspopup="dialog" aria-label="Open full view" class="dw-about__cz-full" data-cz-full="" title="Full view" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button><div class="dw-about__cz-panel is-active" data-cz-panel="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">1991</span><h3 class="dw-about__cz-title">Pumpkin Stand Opens</h3></div>
+<div class="dw-about__body"><p>The full story of 1991 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">1992</span><h3 class="dw-about__cz-title">Tina &amp; DeWayne Start Dating</h3></div>
+<div class="dw-about__body"><p>The full story of 1992 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">1995</span><h3 class="dw-about__cz-title">First Move</h3></div>
+<div class="dw-about__body"><p>The full story of 1995 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">1997</span><h3 class="dw-about__cz-title">DeWayne and Tina Marry</h3></div>
+<div class="dw-about__body"><p>The full story of 1997 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">1999</span><h3 class="dw-about__cz-title">2nd Move, Six Acres</h3></div>
+<div class="dw-about__body"><p>The full story of 1999 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">2010</span><h3 class="dw-about__cz-title">The Original Ladies Boutique</h3></div>
+<div class="dw-about__body"><p>The full story of 2010 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">2015</span><h3 class="dw-about__cz-title">The Atrium and Christmas Land</h3></div>
+<div class="dw-about__body"><p>The full story of 2015 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">2016</span><h3 class="dw-about__cz-title">A New Tower Entrance &amp; Boutique</h3></div>
+<div class="dw-about__body"><p>The full story of 2016 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">2017</span><h3 class="dw-about__cz-title">The Men's Shoppe</h3></div>
+<div class="dw-about__body"><p>The full story of 2017 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">2019</span><h3 class="dw-about__cz-title">The Sweet Shop</h3></div>
+<div class="dw-about__body"><p>The full story of 2019 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div><div aria-hidden="true" class="dw-about__cz-panel" data-cz-panel="" inert="">
+<div class="dw-about__cz-head">
+<span class="dw-about__cz-year">2025</span><h3 class="dw-about__cz-title">Christmas Land Year-Round</h3></div>
+<div class="dw-about__body"><p>The full story of 2025 is coming soon. Check back for photos and memories from this chapter of DeWayne's.</p></div>
+</div></div>
+</div>
+</div>
+<script>
+
+  (function () {
+    var root = document.getElementById('DwAbout-template--28698248741013__dw_about');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Timeline: a 3D ring of polaroids. Picking a year (click a photo, the
+       arrows, arrow keys, dragging the ring, or the year line) turns that photo to the
+       front and swaps the reader underneath to that year's story. ---------- */
+    var cz = root.querySelector('[data-cz]');
+    if (cz) {
+      var stage = cz.querySelector('[data-cz-stage]');
+      var ring = cz.querySelector('[data-cz-ring]');
+      var pols = Array.prototype.slice.call(cz.querySelectorAll('[data-cz-pol]'));
+      var ticks = Array.prototype.slice.call(cz.querySelectorAll('[data-cz-tick]'));
+      var panels = Array.prototype.slice.call(cz.querySelectorAll('[data-cz-panel]'));
+      var reader = cz.querySelector('.dw-about__cz-reader');
+      var n = pols.length, step = 360 / n, cur = 0, rot = 0, W = 200, R = 400, spinning = null;
+
+      /* Size the polaroids to the screen, then space them evenly round a circle */
+      function layout() {
+        /* The stage breaks out of the page column to the full screen width
+           (clientWidth leaves out the scrollbar, so nothing scrolls sideways) */
+        var vw = document.documentElement.clientWidth;
+        stage.style.setProperty('--cz-vw', vw + 'px');
+        var sw = vw;
+        /* Landscape (5:4) polaroids. Phones: about two thirds of the screen. Wider screens: the ring spreads past the page edges */
+        W = sw < 560 ? Math.min(250, Math.round(sw * 0.64)) : Math.min(380, Math.max(220, Math.round(2 * Math.PI * sw * 0.52 / n - 24)));
+        R = Math.max(Math.round(W * 0.9), Math.round(n * (W + 24) / (2 * Math.PI)));
+        var top = Math.round(W * 0.72 - 30);
+        /* A deeper perspective for a bigger ring, so the side photos stay large */
+        stage.style.perspective = Math.max(1500, Math.round(R * 3.2)) + "px";
+        stage.style.setProperty('--cz-w', W + 'px');
+        stage.style.setProperty('--cz-top', top + 'px');
+        /* the ring's tilt drops the front photo by about R * sin(7deg), so leave room for it above the arrows */
+        stage.style.setProperty('--cz-h', Math.round(top + W * 0.52 + R * 0.13 + 14) + 'px');
+        pols.forEach(function (p, i) { p.dataset.tilt = i % 2 ? 2.5 : -2.5; });
+        paint();
+      }
+
+      /* Photos further round the back fade and darken a little */
+      function paint() {
+        ring.style.transform = 'translateZ(' + (-R) + 'px) rotateX(-7deg) rotateY(' + rot + 'deg)';
+        pols.forEach(function (p, i) {
+          var a = i * step;
+          var rel = ((a + rot) % 360 + 540) % 360 - 180;
+          var c = Math.cos(rel * Math.PI / 180);
+          p.style.transform = 'rotateY(' + a + 'deg) translateZ(' + R + 'px) rotateZ(' + p.dataset.tilt + 'deg)';
+          p.style.opacity = (0.25 + 0.75 * Math.max(0, (c + 0.35) / 1.35)).toFixed(2);
+          p.style.filter = 'brightness(' + (0.78 + 0.22 * Math.max(0, c)).toFixed(2) + ')';
+          p.style.zIndex = Math.round(c * 100) + 100;
+        });
+      }
+
+      /* Slow, eased turn so it never feels jumpy */
+      function spin(to) {
+        if (spinning) cancelAnimationFrame(spinning);
+        var from = rot, t0 = null, dur = reduce ? 0 : 1000;
+        function frame(ts) {
+          if (t0 === null) t0 = ts;
+          var t = dur ? Math.min(1, (ts - t0) / dur) : 1;
+          rot = from + (to - from) * (1 - Math.pow(1 - t, 3));
+          paint();
+          if (t < 1) spinning = requestAnimationFrame(frame);
+        }
+        spinning = requestAnimationFrame(frame);
+      }
+
+      function go(i, instant) {
+        i = ((i % n) + n) % n;
+        var diff = ((-i * step - rot) % 360 + 540) % 360 - 180;
+        cur = i;
+        pols.forEach(function (p, k) { p.classList.toggle('is-front', k === i); });
+        ticks.forEach(function (b, k) {
+          b.classList.toggle('is-active', k === i);
+          if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+        /* The reader eases from the old year's height to the new one */
+        var h0 = reader.offsetHeight;
+        panels.forEach(function (p, k) {
+          var on = k === i;
+          p.classList.toggle('is-active', on);
+          p.setAttribute('aria-hidden', on ? 'false' : 'true');
+          if (on) p.removeAttribute('inert'); else p.setAttribute('inert', '');
+        });
+        if (!instant && !reduce) {
+          reader.style.height = '';
+          var h1 = reader.offsetHeight;
+          reader.style.height = h0 + 'px';
+          void reader.offsetHeight;
+          reader.style.height = h1 + 'px';
+          clearTimeout(reader._t);
+          reader._t = setTimeout(function () { reader.style.height = ''; }, 460);
+        }
+        if (instant) { rot += diff; paint(); } else spin(rot + diff);
+      }
+
+      var dragX = null, dragRot = 0, dragged = false, openFull = null;
+      pols.forEach(function (p, i) {
+        /* Clicking the photo already at the front opens Full view; any other photo turns to the front */
+        p.addEventListener('click', function () {
+          if (dragged) return;
+          if (i === cur && openFull) openFull(); else go(i);
+        });
+      });
+      ticks.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
+      cz.querySelectorAll('[data-cz-step]').forEach(function (b) {
+        b.addEventListener('click', function () { go(cur + parseInt(b.getAttribute('data-cz-step'), 10)); });
+      });
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+      });
+
+      /* Full view: a dialog showing one year's photo and story together. It opens on
+         the year in the reader; arrows, arrow keys and swiping move through the years,
+         and closing turns the ring to wherever the shopper ended up. */
+      var fv = cz.querySelector('[data-fv]');
+      /* Opened by clicking (or pressing Enter on) the photo at the front of the ring */
+      if (fv && typeof fv.showModal === 'function') {
+        cz.classList.add('has-fv');
+        var slides = Array.prototype.slice.call(fv.querySelectorAll('[data-fv-slide]'));
+        var fvCount = fv.querySelector('[data-fv-count]');
+        var fvCard = fv.querySelector('[data-fv-card]');
+        var fvCur = 0;
+        function fvShow(i, dir) {
+          i = ((i % n) + n) % n;
+          slides.forEach(function (s, k) {
+            var on = k === i;
+            s.hidden = !on;
+            s.classList.toggle('is-active', on);
+            s.classList.remove('from-left', 'from-right');
+            if (on && dir && !reduce) { void s.offsetWidth; s.classList.add(dir > 0 ? 'from-right' : 'from-left'); }
+          });
+          /* Load this photo and the ones either side now, so sliding feels instant */
+          [i - 1, i, i + 1].forEach(function (k) { var im = slides[((k % n) + n) % n].querySelector('img'); if (im) im.loading = 'eager'; });
+          var t = slides[i].querySelector('.dw-about__fv-text');
+          if (t) t.scrollTop = 0;
+          fvCur = i;
+          if (fvCount) fvCount.textContent = (i + 1) + ' of ' + n;
+        }
+        var fvFrom = null;
+        var fvBtn = cz.querySelector('[data-cz-full]');
+        openFull = function (from) {
+          fvFrom = from || pols[cur];
+          fvShow(cur);
+          fv.showModal();
+          document.documentElement.classList.add('dw-fv-lock');
+        };
+        fv.addEventListener('close', function () {
+          document.documentElement.classList.remove('dw-fv-lock');
+          if (fvCur !== cur) go(fvCur, reduce);
+          var back = fvFrom === fvBtn ? fvBtn : pols[cur];
+          if (back) back.focus({ preventScroll: true });
+        });
+        if (fvBtn) fvBtn.addEventListener('click', function () { openFull(fvBtn); });
+        fv.querySelector('[data-fv-close]').addEventListener('click', function () { fv.close(); });
+        /* A click on the dark backdrop (outside the card and buttons) closes it */
+        fv.addEventListener('click', function (e) { if (e.target === fv || e.target.classList.contains('dw-about__fv-shell')) fv.close(); });
+        fv.querySelectorAll('[data-fv-step]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var d = parseInt(b.getAttribute('data-fv-step'), 10);
+            fvShow(fvCur + d, d);
+          });
+        });
+        fv.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') { fvShow(fvCur - 1, -1); e.preventDefault(); }
+          if (e.key === 'ArrowRight') { fvShow(fvCur + 1, 1); e.preventDefault(); }
+        });
+        /* Swipe left or right on the card */
+        var sx = null, sy = 0;
+        fvCard.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+        fvCard.addEventListener('touchend', function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          sx = null;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) fvShow(fvCur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+
+      /* Drag or swipe to turn the ring; it settles on the nearest photo */
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.dw-about__cz-arrows')) return;
+        dragX = e.clientX; dragRot = rot; dragged = false;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (dragX === null) return;
+        var dx = e.clientX - dragX;
+        if (Math.abs(dx) > 6) {
+          dragged = true;
+          stage.classList.add('is-dragging');
+          if (spinning) cancelAnimationFrame(spinning);
+          rot = dragRot + dx * 0.25;
+          paint();
+        }
+      });
+      function endDrag() {
+        if (dragX === null) return;
+        dragX = null;
+        stage.classList.remove('is-dragging');
+        if (dragged) {
+          go(Math.round(-rot / step));
+          setTimeout(function () { dragged = false; }, 0);
+        }
+      }
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      /* Theme editor: selecting a year's block turns the ring to it */
+      root.addEventListener('shopify:block:select', function (e) {
+        var k = pols.indexOf(e.target);
+        if (k > -1) go(k, true);
+      });
+
+      layout();
+      go(0, true);
+      /* Intro: dates read left to right; the ring starts on 1994 and the photos slide right in one continuous
+         motion through 1992, easing hard at the end so it slows and lands on
+         1991. Plays once the first time the ring scrolls into view, never with reduced
+         motion or in the theme editor; any click, drag or key takes over at once.
+         The reader stays on 1991 throughout. */
+      var introDone = reduce || (window.Shopify && Shopify.designMode) || !('IntersectionObserver' in window);
+      function stopIntro() { introDone = true; }
+      stage.addEventListener('pointerdown', stopIntro);
+      cz.addEventListener('click', stopIntro);
+      cz.addEventListener('keydown', stopIntro);
+      /* cubic-bezier(0.3, 0, 0.12, 1): a soft start, then a long, slow landing */
+      function bez(x) {
+        var x1 = 0.3, y1 = 0, x2 = 0.12, y2 = 1, t = x;
+        function c(a, b, u) { return 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u; }
+        for (var k = 0; k < 8; k++) {
+          var d = (c(x1, x2, t + 1e-4) - c(x1, x2, t)) / 1e-4;
+          if (!d) break;
+          t = Math.min(1, Math.max(0, t - (c(x1, x2, t) - x) / d));
+        }
+        return c(y1, y2, t);
+      }
+      if (!introDone) {
+        var introBase = rot, introFrom = rot - 3 * step;
+        rot = introFrom;
+        paint();
+        var io = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          io.disconnect();
+          setTimeout(function () {
+            if (introDone) return;
+            introDone = true;
+            var t0 = null, dur = 2800;
+            function frame(ts) {
+              if (t0 === null) t0 = ts;
+              var t = Math.min(1, (ts - t0) / dur);
+              rot = introFrom + (introBase - introFrom) * bez(t);
+              paint();
+              if (t < 1) spinning = requestAnimationFrame(frame);
+              else { rot = introBase; paint(); spinning = null; }
+            }
+            spinning = requestAnimationFrame(frame);
+          }, 250);
+        }, { threshold: 0.6 });
+        io.observe(stage);
+      }
+      var rt;
+      window.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(layout, 150);
+      });
+    }
+
+    /* ---------- History photos: pages of photos that slide like the home page Christmas Land slider ---------- */
+    var gal = root.querySelector('[data-gallery]');
+    if (gal) {
+      var track = gal.querySelector('[data-g-track]');
+      var view = gal.querySelector('.dw-about__gallery-viewport');
+      var gPrev = gal.querySelector('[data-g-prev]'), gNext = gal.querySelector('[data-g-next]');
+      var originals = Array.prototype.slice.call(track.children);
+      var auto = true && !reduce;
+      var DELAY = 5 * 1000;
+      var page = 0, perPage = 3, pages = 1, timer = null, busy = false, busyTimer = null;
+      var hovering = false, focused = false, visible = true;
+
+      function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
+      function readPerPage() { var v = parseInt(getComputedStyle(track).getPropertyValue('--dw-per-page'), 10); return v > 0 ? v : 3; }
+
+      function go(p, animate) {
+        track.classList.toggle('is-instant', !animate);
+        track.style.transform = 'translateX(' + (-p * (view.clientWidth + gap())) + 'px)';
+        if (!animate) { void track.offsetWidth; track.classList.remove('is-instant'); }
+        page = p;
+        originals.forEach(function (li, i) { li.toggleAttribute('aria-hidden', Math.floor(i / perPage) !== page % pages); });
+        if (animate) { busy = true; clearTimeout(busyTimer); busyTimer = setTimeout(settle, 1800); }
+      }
+      function settle() {
+        clearTimeout(busyTimer);
+        busy = false;
+        /* Landed on the copy of page one: swap to the real page one without moving */
+        if (page >= pages) go(0, false);
+      }
+      track.addEventListener('transitionend', function (e) { if (e.target === track) settle(); });
+
+      function build() {
+        track.querySelectorAll('[data-clone]').forEach(function (n) { n.remove(); });
+        perPage = readPerPage();
+        pages = Math.ceil(originals.length / perPage);
+        if (pages > 1) {
+          originals.slice(0, perPage).forEach(function (li) {
+            var c = li.cloneNode(true);
+            c.setAttribute('data-clone', '');
+            c.setAttribute('aria-hidden', 'true');
+            c.removeAttribute('data-shopify-editor-block');
+            track.appendChild(c);
+          });
+        }
+        if (gPrev) gPrev.disabled = pages < 2;
+        if (gNext) gNext.disabled = pages < 2;
+        go(Math.min(page, Math.max(pages - 1, 0)), false);
+      }
+      function nextPage() { if (busy || pages < 2) return; if (page >= pages) go(0, false); go(page + 1, true); }
+      function prevPage() { if (busy || pages < 2) return; if (page <= 0) go(pages, false); go(page - 1, true); }
+
+      function schedule() {
+        clearTimeout(timer);
+        if (!auto || pages < 2 || !visible) return;
+        timer = setTimeout(function () {
+          if (!hovering && !focused && visible && !document.hidden) nextPage();
+          schedule();
+        }, DELAY);
+      }
+
+      if (gPrev) gPrev.addEventListener('click', function () { prevPage(); schedule(); });
+      if (gNext) gNext.addEventListener('click', function () { nextPage(); schedule(); });
+      view.addEventListener('mouseenter', function () { hovering = true; });
+      view.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+      gal.addEventListener('focusin', function (e) {
+        var kb = true;
+        try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+        focused = kb;
+      });
+      gal.addEventListener('focusout', function () { focused = false; schedule(); });
+
+      var sx = 0, sy = 0;
+      track.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      track.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) nextPage(); else prevPage(); schedule(); }
+      }, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        visible = false;
+        new IntersectionObserver(function (entries) {
+          var now = entries[0].isIntersecting;
+          if (now === visible) return;
+          visible = now;
+          if (visible) schedule(); else clearTimeout(timer);
+        }, { threshold: 0.5 }).observe(view);
+      }
+
+      var lastPer = readPerPage();
+      window.addEventListener('resize', function () {
+        if (readPerPage() !== lastPer) { lastPer = readPerPage(); page = 0; build(); }
+        else go(page >= pages ? 0 : page, false);
+      });
+      build();
+      schedule();
+    }
+  })();
+
+</script>
+
+<style>
+html,body{height:100%;overflow:hidden}
+.dw-about{padding:0 !important;margin:0 !important;position:absolute !important;top:0;left:0;right:0;transform-origin:50% 0;will-change:transform}
+</style>
+<script>
+/* Fit the whole timeline (ring, year line, story card) inside the frame */
+(function(){
+  var root=document.querySelector('.dw-about'), PAD=24;
+  function fit(){
+    root.style.transform='none';
+    var rt=root.getBoundingClientRect().top, bot=0;
+    root.querySelectorAll('[data-cz] > *:not(dialog)').forEach(function(e){bot=Math.max(bot,e.getBoundingClientRect().bottom)});
+    var h=bot-rt, vh=window.innerHeight;
+    var s=Math.min(1,(vh-PAD*2)/h);
+    var y=Math.max(PAD,(vh-h*s)/2);
+    root.style.transform='translateY('+y+'px) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('load',function(){fit();setTimeout(fit,400)});
+  if(document.fonts)document.fonts.ready.then(fit);
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(){fit()});root.querySelectorAll('[data-cz] > *:not(dialog), .dw-about__cz-reader').forEach(function(e){ro.observe(e)});}
+  fit();
+})();
+</script>
+</body></html>

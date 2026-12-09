@@ -55,3 +55,23 @@ To re-render: split the GIF into `renders/tmp/gif/`, serve the repo folder on po
 - `assets/ornaments/` has the three original ornament drawings
 - `assets/dewaynes-logo.gif` is the logo animation from the live site
 - `assets/fonts/` is Libre Baskerville (SIL Open Font License)
+
+## Timeline
+
+The interactive timeline from the About page: a 3D ring of polaroids, one per year, above a year line and a story card. Click a photo, drag the ring, use the arrows or arrow keys, or pick a year on the line. Click the front photo for the full view.
+
+Live: https://tano-design.github.io/dewaynes-animations/timeline/
+
+It scales itself so the ring, year line and story card always fit inside the frame, so set the frame to whatever shape your layout needs.
+
+```html
+<div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff;">
+  <iframe src="https://tano-design.github.io/dewaynes-animations/timeline/"
+    title="DeWayne's timeline"
+    style="position:absolute;inset:0;width:100%;height:100%;border:0;"
+    loading="lazy"></iframe>
+</div>
+```
+
+- `timeline/index.html` is the section's markup, CSS and script copied from the live About page
+- `timeline/images/` has the year photos
