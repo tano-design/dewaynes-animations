@@ -64,7 +64,7 @@ Live: https://tano-design.github.io/dewaynes-animations/timeline/
 
 On wide frames it scales so the ring, year line and story card fit inside the frame. On phones (under 750px) it switches to the live site's phone layout at full size, and the frame grows to fit it.
 
-1. Load the script once. In Cargo: Site Settings > CSS/HTML > HTML tab.
+1. If the hero's `embed.js` is already in Cargo's site settings, you're set: it loads the timeline script when a page has the placeholder below. Otherwise, add this once in Site Settings > CSS/HTML > HTML tab:
 
 ```html
 <script src="https://tano-design.github.io/dewaynes-animations/timeline/embed.js" defer></script>

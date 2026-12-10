@@ -254,3 +254,26 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
 })();
+
+/* Timeline: if a page has <div data-dw-timeline></div>, load the timeline embed too,
+   so one script line in Cargo's site settings covers both. */
+(function () {
+  if (window.__dwTimelineLoader) return;
+  window.__dwTimelineLoader = true;
+  var BASE = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/[^/]*$/, '') : 'https://tano-design.github.io/dewaynes-animations/';
+  })();
+  var loaded = false;
+  function check() {
+    if (loaded || !document.querySelector('[data-dw-timeline]')) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.src = BASE + 'timeline/embed.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
+  var mo = new MutationObserver(function () { check(); if (loaded) mo.disconnect(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+})();
