@@ -800,21 +800,39 @@ button{font:inherit;color:inherit}
 </script>
 
 <style>
-html,body{height:100%;overflow:hidden}
-.dw-about{padding:0 !important;margin:0 !important;position:absolute !important;top:0;left:0;right:0;transform-origin:50% 0;will-change:transform}
+html.dw-fit,html.dw-fit body{height:100%;overflow:hidden}
+html.dw-fit .dw-about{padding:0 !important;margin:0 !important;position:absolute !important;top:0;left:0;right:0;transform-origin:50% 0;will-change:transform}
+html.dw-natural .dw-about{padding:24px 0 32px !important;margin:0 !important;transform:none !important}
+html.dw-natural,html.dw-natural body{overflow-x:hidden}
 </style>
 <script>
-/* Fit the whole timeline (ring, year line, story card) inside the frame */
+/* Desktop and tablet: scale the ring, year line and story card to fit the frame.
+   Phones (under 750px, the site's own breakpoint): use the site's phone layout at full size,
+   and tell the parent page how tall it is so the frame can grow to fit. */
 (function(){
-  var root=document.querySelector('.dw-about'), PAD=24;
-  function fit(){
-    root.style.transform='none';
+  var root=document.querySelector('.dw-about'), html=document.documentElement, PAD=24, BP=750, lastH=0;
+  function bottom(){
     var rt=root.getBoundingClientRect().top, bot=0;
     root.querySelectorAll('[data-cz] > *:not(dialog)').forEach(function(e){bot=Math.max(bot,e.getBoundingClientRect().bottom)});
-    var h=bot-rt, vh=window.innerHeight;
-    var s=Math.min(1,(vh-PAD*2)/h);
-    var y=Math.max(PAD,(vh-h*s)/2);
-    root.style.transform='translateY('+y+'px) scale('+s+')';
+    return bot-rt;
+  }
+  function report(){
+    var h=Math.ceil(html.classList.contains('dw-natural') ? bottom()+24+24 : bottom());
+    if(Math.abs(h-lastH)<2) return; lastH=h;
+    try{ parent.postMessage({dwTimeline:true,height:h,mode:html.className},'*'); }catch(e){}
+  }
+  function fit(){
+    var natural=window.innerWidth<BP;
+    html.classList.toggle('dw-natural',natural);
+    html.classList.toggle('dw-fit',!natural);
+    root.style.transform='none';
+    if(!natural){
+      var h=bottom(), vh=window.innerHeight;
+      var s=Math.min(1,(vh-PAD*2)/h);
+      var y=Math.max(PAD,(vh-h*s)/2);
+      root.style.transform='translateY('+y+'px) scale('+s+')';
+    } else root.style.transform='';
+    report();
   }
   window.addEventListener('resize',fit);
   window.addEventListener('load',function(){fit();setTimeout(fit,400)});

@@ -62,16 +62,22 @@ The interactive timeline from the About page: a 3D ring of polaroids, one per ye
 
 Live: https://tano-design.github.io/dewaynes-animations/timeline/
 
-It scales itself so the ring, year line and story card always fit inside the frame, so set the frame to whatever shape your layout needs.
+On wide frames it scales so the ring, year line and story card fit inside the frame. On phones (under 750px) it switches to the live site's phone layout at full size, and the frame grows to fit it.
+
+1. Load the script once. In Cargo: Site Settings > CSS/HTML > HTML tab.
 
 ```html
-<div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff;">
-  <iframe src="https://tano-design.github.io/dewaynes-animations/timeline/"
-    title="DeWayne's timeline"
-    style="position:absolute;inset:0;width:100%;height:100%;border:0;"
-    loading="lazy"></iframe>
-</div>
+<script src="https://tano-design.github.io/dewaynes-animations/timeline/embed.js" defer></script>
 ```
+
+2. Put the timeline wherever you want it:
+
+```html
+<div data-dw-timeline></div>
+```
+
+It's 16:9 on desktop. Add `data-ratio="16/10"` (or any ratio) to change that. Test page: https://tano-design.github.io/dewaynes-animations/timeline/embed-demo.html
 
 - `timeline/index.html` is the section's markup, CSS and script copied from the live About page
 - `timeline/images/` has the year photos
+- `timeline/embed.js` sizes the frame: a fixed shape on wide screens, the timeline's own height on phones
